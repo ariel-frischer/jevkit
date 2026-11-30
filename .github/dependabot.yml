@@ -1,11 +1,18 @@
 version: 2
 updates:
+  # One weekly PR per ecosystem instead of one PR per dependency.
   - package-ecosystem: cargo
     directory: /
     schedule:
       interval: weekly
+    groups:
+      cargo:
+        patterns: ["*"]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
