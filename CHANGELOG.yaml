@@ -1,6 +1,8 @@
 project: jevkit
 versions:
-    unreleased:
+    unreleased: {}
+    0.4.3:
+        date: 2026-12-11
         security:
             - Updated serde_json to 1.0.157 to fix three parsing vulnerabilities, including a stack overflow on untrusted JSON.
         internal:
