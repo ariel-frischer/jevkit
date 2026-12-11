@@ -792,11 +792,12 @@ fn cmd_init(provider_flag: Option<String>, no_key: bool) -> Result<()> {
                     .unwrap_or(0),
             )
             .items(
-                &auth::PROVIDERS
+                auth::PROVIDERS
                     .iter()
                     .map(|p| format!("{} — {}", p.name, p.endpoint))
                     .chain([format!("{CUSTOM} — enter your own decisions URL")])
-                    .collect::<Vec<_>>(),
+                    .collect::<Vec<_>>()
+                    .as_slice(),
             )
             .interact()
             .context("provider selection failed")?;
