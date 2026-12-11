@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+
+- Updated serde_json to 1.0.157 to fix three parsing vulnerabilities, including a stack overflow on untrusted JSON.
+
 ## [0.4.2] - 2026-10-02
 
 ### Fixed

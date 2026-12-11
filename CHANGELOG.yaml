@@ -1,6 +1,8 @@
 project: jevkit
 versions:
     unreleased:
+        security:
+            - Updated serde_json to 1.0.157 to fix three parsing vulnerabilities, including a stack overflow on untrusted JSON.
         internal:
             changed:
                 - Dependency audit (cargo-deny) runs only on pull requests; the weekly scheduled run is removed.
