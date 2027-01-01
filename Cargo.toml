@@ -36,7 +36,7 @@ reqwest = { version = "0.13", default-features = false, features = [
 # The default `v1` feature selects the native store per platform:
 # Keychain on macOS, Credential Manager on Windows, Secret Service on Linux.
 keyring = "4.2"
-rpassword = "7.5"
+rpassword = "8.0"
 url = "2.5"
 dialoguer = { version = "0.11", default-features = false, features = ["editor", "fuzzy-select"] }
 thiserror = "2.0"
