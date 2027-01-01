@@ -97,9 +97,11 @@ major: ## Bump the major version and release
 
 ##@ Worktree and local video workspace
 
+worktree: override export BRANCH := $(value BRANCH)
+worktree: override export BASE := $(if $(filter command line environment,$(origin BASE)),$(value BASE),$(BASE))
 worktree: ## Create an agent-ready worktree (usage: make worktree BRANCH=agent/name [BASE=dev])
-	@test -n "$(BRANCH)" || (echo "BRANCH is required: make worktree BRANCH=agent/name [BASE=dev]" >&2; exit 1)
-	@bash "$(WORKTREE_SCRIPT)" "$(BRANCH)" "$(BASE)"
+	@test -n "$$BRANCH" || (echo "BRANCH is required: make worktree BRANCH=agent/name [BASE=dev]" >&2; exit 1)
+	@bash "$(WORKTREE_SCRIPT)" "$$BRANCH" "$$BASE"
 
 video-studio: ## Open Remotion Studio for jevkit videos (requires video/ setup)
 	cd video && npm run studio
